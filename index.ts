@@ -92,6 +92,8 @@ const supportedHooks: Array<HookCatalogEntry> = [
   { name: 'useAbReducedMotion', file: 'useAbReducedMotion.ts', kind: 'client', status: 'Done' },
   // 📶 G10 (0.2.0): live online / offline state (SSR-safe)
   { name: 'useAbOnline', file: 'useAbOnline.ts', kind: 'client', status: 'Done' },
+  // 🍞 G12 (0.2.0): shared toast queue (action button + persistent mode) for AbToaster
+  { name: 'useAbToastQueue', file: 'useAbToastQueue.ts', kind: 'client', status: 'Done' },
   // 🔭 G46 (0.1.7): "On this page" scroll spy + reduced-motion-safe scroll
   { name: 'useAbScrollSpy', file: 'useAbScrollSpy.ts', kind: 'client', status: 'Done' },
   // ⌨️ G10 (0.1.9, D49): ⌘K / Ctrl+K hotkeys, one listener, SSR-safe
@@ -202,6 +204,19 @@ export {
   subscribeAbOnline,
   type UseAbOnlineOptions,
 } from './useAbOnline'
+// 🍞 G12 (0.2.0): React toast queue (the legacy DOM useAbToast stays below)
+export {
+  useAbToastQueue,
+  showToast,
+  dismissToast,
+  clearToasts,
+  EMPTY_TOASTS,
+  AB_TOAST_DURATION_MS,
+  type AbToastAction,
+  type AbToastOptions,
+  type AbToastItem,
+  type UseAbToastQueueReturn,
+} from './useAbToastQueue'
 // ♿ G32: reduced motion
 export {
   useAbReducedMotion,

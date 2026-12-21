@@ -95,6 +95,10 @@
       "types": "./useAbOnline.ts",
       "default": "./useAbOnline.ts"
     },
+    "./useAbToastQueue": {
+      "types": "./useAbToastQueue.ts",
+      "default": "./useAbToastQueue.ts"
+    },
     "./useAbReducedMotion": {
       "types": "./useAbReducedMotion.ts",
       "default": "./useAbReducedMotion.ts"
