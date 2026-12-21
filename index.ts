@@ -90,6 +90,8 @@ const supportedHooks: Array<HookCatalogEntry> = [
   { name: 'useAbClipboard', file: 'useAbClipboard.ts', kind: 'client', status: 'Done' },
   // ♿ G32: prefers-reduced-motion as a live boolean
   { name: 'useAbReducedMotion', file: 'useAbReducedMotion.ts', kind: 'client', status: 'Done' },
+  // 📶 G10 (0.2.0): live online / offline state (SSR-safe)
+  { name: 'useAbOnline', file: 'useAbOnline.ts', kind: 'client', status: 'Done' },
   // 🔭 G46 (0.1.7): "On this page" scroll spy + reduced-motion-safe scroll
   { name: 'useAbScrollSpy', file: 'useAbScrollSpy.ts', kind: 'client', status: 'Done' },
   // ⌨️ G10 (0.1.9, D49): ⌘K / Ctrl+K hotkeys, one listener, SSR-safe
@@ -193,6 +195,13 @@ export {
   type UseAbClipboardOptions,
   type UseAbClipboardResult,
 } from './useAbClipboard'
+// 📶 G10 (0.2.0): online / offline
+export {
+  useAbOnline,
+  isAbOnlineNow,
+  subscribeAbOnline,
+  type UseAbOnlineOptions,
+} from './useAbOnline'
 // ♿ G32: reduced motion
 export {
   useAbReducedMotion,

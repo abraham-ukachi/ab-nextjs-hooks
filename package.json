@@ -91,6 +91,10 @@
       "types": "./useAbClipboard.ts",
       "default": "./useAbClipboard.ts"
     },
+    "./useAbOnline": {
+      "types": "./useAbOnline.ts",
+      "default": "./useAbOnline.ts"
+    },
     "./useAbReducedMotion": {
       "types": "./useAbReducedMotion.ts",
       "default": "./useAbReducedMotion.ts"
