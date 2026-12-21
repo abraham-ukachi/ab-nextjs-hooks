@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.0](https://github.com/abraham-ukachi/ab-nextjs-hooks/compare/v0.1.9...v0.2.0) (2026-12-21)
+
+* 📶 **`useAbOnline({ defaultValue? })`** (G10): live `navigator.onLine` boolean via `useSyncExternalStore`, updated on the window `online` / `offline` events (both listeners removed on unmount). SSR and hydration render `defaultValue` (`true`), so there is no mismatch; never throws when `navigator` / `window` are missing. Helpers: `isAbOnlineNow(fallback?)` and `subscribeAbOnline(cb)`
+* 🍞 **`useAbToastQueue()`** (G12) → `{ toasts, show, dismiss, clear }`: one shared, SSR-safe React toast queue (`useSyncExternalStore`, server snapshot = the cached `EMPTY_TOASTS`) for `AbToaster`. `show({ id?, message, icon?, emoji?, duration?, persistent?, action?, dismissible? })` returns the id; the default `duration` is 4000 ms (`AB_TOAST_DURATION_MS`), and `persistent: true` or `duration <= 0` never auto-dismisses (e.g. update / offline toasts). `action: { label, onClick }` adds an action button (e.g. "Reload"); `dismissible` defaults to `true`. Re-using an `id` updates that toast in place and resets (or cancels) its timer; `dismiss` / `clear` cancel timers. Module helpers `showToast`, `dismissToast` and `clearToasts` work outside React. Types: `AbToastAction`, `AbToastOptions`, `AbToastItem`, `UseAbToastQueueReturn`
+* ♻️ The legacy DOM `useAbToast` (and `useToast`) is unchanged
+* 📦 New entry points `./useAbOnline` and `./useAbToastQueue`; catalog 49 hooks
+
 ## [0.1.9](https://github.com/abraham-ukachi/ab-nextjs-hooks/compare/v0.1.8...v0.1.9) (2026-11-22)
 
 * ⌨️ **`useAbHotkey(combo, handler, options?)`** (G10, D49): keyboard shortcuts with ONE listener per call. `mod+k` (`AB_HOTKEY_SEARCH`) is Meta+K (⌘) on Apple and Control+K elsewhere; pass an array for several combos. Modifiers match exactly, and letters / digits also match on `event.code`, so ⌘K works on a Cyrillic layout. SSR-safe (effects only), the latest handler is called without re-subscribing, and the listener is removed on unmount or `enabled: false`
